@@ -2,6 +2,7 @@
 import { ref, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import api from '../api';
+import StockAdjustmentPanel from '../components/StockAdjustmentPanel.vue';
 
 const router = useRouter();
 const items = ref([]);
@@ -22,10 +23,14 @@ const fetchItems = async () => {
 // CREATE & UPDATE
 const saveItem = async () => {
   try {
+    const payload = {
+      ...form.value,
+      stock: form.value.quantity,
+    };
     if (isEdit.value) {
-      await api.put(`/items/${form.value.id}`, form.value);
+      await api.put(`/items/${form.value.id}`, payload);
     } else {
-      await api.post('/items', form.value);
+      await api.post('/items', payload);
     }
     resetForm();
     fetchItems();
@@ -129,5 +134,8 @@ onMounted(fetchItems);
         </tr>
       </tbody>
     </table>
+
+    <!-- Panel Fitur Baru: Pencatatan Penyesuaian Stok -->
+    <StockAdjustmentPanel :items="items" @adjusted="fetchItems" />
   </div>
 </template>
