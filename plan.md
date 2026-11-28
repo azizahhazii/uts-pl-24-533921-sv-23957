@@ -1,0 +1,9 @@
+# Rencana Implementasi (Implementation Plan)
+
+Setiap langkah di bawah ini dapat diverifikasi status selesai/gagalnya secara mandiri dan dipetakan tepat menjadi satu commit pada riwayat Git:
+
+- [x] **Langkah 1 — Spesifikasi & Perencanaan (`PRD.md`, `erd.md`, `openapi.yaml`, `plan.md`)**: Menyusun batas masalah, tiga acceptance criteria yang dapat diuji, skema basis data, kontrak API OpenAPI, dan rencana kerja. *(Selesai apabila keempat dokumen tersedia di root repositori).*
+- [ ] **Langkah 2 — Migrasi & Model Basis Data**: Membuat migrasi tabel `stock_adjustments` beserta constraint `foreign key`, `unique`, dan `nullable`, serta model Eloquent `StockAdjustment` dengan relasi ke `Item`. *(Selesai apabila `php artisan migrate` berjalan tanpa galat dan struktur kolom sesuai `erd.md`).*
+- [ ] **Langkah 3 — Pengujian Otomatis Lebih Dulu (Red Phase TDD)**: Menulis feature test `StockAdjustmentTest.php` yang menguji seluruh acceptance criteria sebelum logika controller diimplementasikan. *(Selesai apabila `php artisan test` dijalankan dan menghasilkan status **FAILED / MERAH**).*
+- [ ] **Langkah 4 — Implementasi Endpoint & Aturan Bisnis Backend (Green Phase TDD)**: Membuat `StockAdjustmentController` dan rute `GET/POST /api/stock-adjustments` untuk menegakkan validasi stok tidak negatif, aturan catatan wajib untuk kerusakan/kehilangan >= 10 unit, serta pembaruan stok atomik. *(Selesai apabila `php artisan test` lulus **PASSED / HIJAU** tanpa mengubah file tes).*
+- [ ] **Langkah 5 — Antarmuka Frontend Vue & Verifikasi Docker Compose**: Menambahkan komponen/form pencatatan dan riwayat penyesuaian stok pada frontend Vue, lalu membangun ulang dan menguji alur penuh melalui `docker compose up -d --build`. *(Selesai apabila fitur dapat digunakan langsung melalui browser pada port 80).*

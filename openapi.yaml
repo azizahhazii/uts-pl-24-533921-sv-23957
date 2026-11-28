@@ -1,0 +1,119 @@
+openapi: 3.0.3
+info:
+  title: Inventory API - Stock Adjustment Feature
+  version: 1.0.0
+  description: Kontrak API untuk fitur pencatatan penyesuaian stok barang inventaris.
+
+paths:
+  /api/stock-adjustments:
+    get:
+      summary: Mengambil daftar riwayat penyesuaian stok terbaru
+      responses:
+        '200':
+          description: Daftar riwayat penyesuaian stok berhasil diambil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/StockAdjustment'
+
+    post:
+      summary: Mencatat penyesuaian stok baru dan memperbarui stok item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateStockAdjustmentRequest'
+      responses:
+        '201':
+          description: Penyesuaian stok berhasil dicatat dan stok item diperbarui
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Penyesuaian stok berhasil dicatat.
+                  data:
+                    $ref: '#/components/schemas/StockAdjustment'
+        '422':
+          description: Gagal validasi input atau melanggar aturan bisnis (stok minus, duplikat reference_code, atau notes wajib kurang dari 15 karakter)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  errors:
+                    type: object
+                    additionalProperties:
+                      type: array
+                      items:
+                        type: string
+        '500':
+          description: Kesalahan internal server saat memproses transaksi basis data
+
+components:
+  schemas:
+    CreateStockAdjustmentRequest:
+      type: object
+      required:
+        - item_id
+        - reference_code
+        - type
+        - quantity
+        - reason
+      properties:
+        item_id:
+          type: integer
+          example: 1
+        reference_code:
+          type: string
+          maxLength: 50
+          example: ADJ-2026-001
+        type:
+          type: string
+          enum: [in, out]
+          example: out
+        quantity:
+          type: integer
+          minimum: 1
+          example: 12
+        reason:
+          type: string
+          maxLength: 100
+          example: Barang Rusak
+        notes:
+          type: string
+          nullable: true
+          example: Ditemukan 12 unit kemasan bocor saat pengecekan rak B2.
+
+    StockAdjustment:
+      type: object
+      properties:
+        id:
+          type: integer
+        item_id:
+          type: integer
+        reference_code:
+          type: string
+        type:
+          type: string
+          enum: [in, out]
+        quantity:
+          type: integer
+        reason:
+          type: string
+        notes:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
