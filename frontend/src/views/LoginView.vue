@@ -3,8 +3,8 @@ import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import api from '../api';
 
-const email = ref('admin@gmail.com');
-const password = ref('password123');
+const email = ref('');
+const password = ref('');
 const errorMessage = ref('');
 const router = useRouter();
 
@@ -31,11 +31,11 @@ const handleLogin = async () => {
     <form @submit.prevent="handleLogin">
       <div style="margin-bottom: 12px;">
         <label>Email:</label>
-        <input v-model="email" type="email" required style="width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box;" />
+        <input v-model="email" type="email" placeholder="Masukkan email" required style="width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box;" />
       </div>
       <div style="margin-bottom: 16px;">
         <label>Password:</label>
-        <input v-model="password" type="password" required style="width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box;" />
+        <input v-model="password" type="password" placeholder="Masukkan password" required style="width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box;" />
       </div>
       <button type="submit" style="width: 100%; padding: 10px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">
         Login

@@ -1,6 +1,40 @@
-vendor
-.env
+# Riwayat Git & Metadata
 .git
 .gitignore
+.gitattributes
+.editorconfig
+
+# Rahasia & Lingkungan (JANGAN pernah masuk image)
+.env
+.env.*
+*.pem
+*.key
+
+# Dependensi Lokal
+vendor
 node_modules
+
+# File Pengujian & Koleksi Postman
 tests
+phpunit.xml
+.phpunit.result.cache
+.phpunit.cache
+*.postman_collection.json
+
+# Log, Cache & Database Lokal
+storage/logs/*
+!storage/logs/.gitignore
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/views/*
+database/*.sqlite
+database/*.sqlite3
+
+# Dokumentasi, Dockerfile & Editor
+Dockerfile
+.dockerignore
+*.md
+.vscode
+.idea
+.DS_Store
+Thumbs.db

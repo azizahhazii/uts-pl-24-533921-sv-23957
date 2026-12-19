@@ -1,6 +1,31 @@
-node_modules
-dist
+# Riwayat Git & Metadata
 .git
 .gitignore
+
+# Rahasia & Lingkungan (JANGAN pernah masuk image)
 .env
-.env.local
+.env.*
+*.local
+*.pem
+*.key
+
+# Dependensi Lokal & Hasil Build
+node_modules
+dist
+dist-ssr
+
+# File Pengujian
+tests
+__tests__
+*.test.*
+*.spec.*
+coverage
+
+# Dokumentasi, Dockerfile & Editor
+Dockerfile
+.dockerignore
+*.md
+.vscode
+.idea
+.DS_Store
+Thumbs.db

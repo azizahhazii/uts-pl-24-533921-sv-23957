@@ -82,6 +82,7 @@ jobs:
         run: echo "REPO_NAME=$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
 
       # Build & Push Image Backend ke GHCR dengan Tag Commit SHA
+      # Catatan keamanan: rahasia (APP_KEY, DB_PASSWORD) disuntikkan saat runtime, BUKAN build-args
       - name: Build and Push Backend Docker Image
         uses: docker/build-push-action@v5
         with:
@@ -89,9 +90,6 @@ jobs:
           file: ./backend/Dockerfile
           push: true
           tags: ghcr.io/${{ env.REPO_NAME }}-backend:${{ github.sha }}
-          build-args: |
-            APP_KEY=${{ secrets.APP_KEY }}
-            DB_PASSWORD=${{ secrets.DB_PASSWORD }}
 
       # Build & Push Image Frontend ke GHCR dengan Tag Commit SHA
       - name: Build and Push Frontend Docker Image

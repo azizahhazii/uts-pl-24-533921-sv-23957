@@ -1,0 +1,46 @@
+# Riwayat Git & CI/CD
+.git
+.gitignore
+.gitattributes
+.github
+
+# Rahasia & Konfigurasi Lingkungan
+.env
+.env.*
+**/.env
+**/.env.*
+*.pem
+*.key
+
+# Dependensi Lokal & Artefak Build
+node_modules
+**/node_modules
+vendor
+**/vendor
+dist
+**/dist
+
+# File Pengujian & Koleksi API
+tests
+**/tests
+phpunit.xml
+**/phpunit.xml
+.phpunit.result.cache
+.phpunit.cache
+*.test.*
+*.spec.*
+__tests__
+coverage
+*.postman_collection.json
+
+# Dokumentasi, Editor & OS
+*.md
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+docker-compose.yml
+prometheus.yml
+alerts.yml
+dashboard-monitoring.json
+openapi.yaml
