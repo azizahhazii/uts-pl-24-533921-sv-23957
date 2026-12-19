@@ -38,6 +38,7 @@ RUN apk upgrade --no-cache \
         curl \
     && docker-php-ext-install -j$(nproc) pdo pdo_sqlite pdo_mysql zip bcmath \
     && setcap -r /usr/local/bin/frankenphp \
+    && echo "expose_php = Off" > /usr/local/etc/php/conf.d/security.ini \
     && apk del .build-deps \
     && rm -rf /var/cache/apk/* /tmp/*
 
